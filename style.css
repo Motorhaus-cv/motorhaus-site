@@ -340,15 +340,15 @@ footer.band { padding-block: 48px 44px; background: #131517; }
 .nav .dd-m a:hover, .nav .dd-m a:focus { color: var(--fg); background: var(--bg-3); }
 .menu nav a.sub { padding: 8px 18px 8px 34px; font-size: 13px; color: var(--muted); }
 /* Фінансування: картки програм */
-.prog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.prog-c { background: var(--bg-2); padding: 30px 30px 28px; display: flex; flex-direction: column; gap: 14px; color: var(--fg); text-decoration: none; transition: background .2s; }
-.prog-c:hover { background: var(--bg-3); }
-.prog-c h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 32px; line-height: 1.1; }
-.prog-f { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.prog-f div { background: var(--bg); padding: 14px 14px 12px; }
-.prog-f b { display: block; font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.05; }
-.prog-f span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
+.prog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; counter-reset: prog; }
+.prog-c { position: relative; counter-increment: prog; background: var(--bg-2); border: 1px solid var(--line); border-top: 3px solid var(--fg); padding: 34px 32px 30px; display: flex; flex-direction: column; gap: 16px; color: var(--fg); text-decoration: none; transition: border-color .2s, transform .2s, background .2s; }
+.prog-c::before { content: "0" counter(prog); position: absolute; right: 28px; top: 22px; font-family: var(--display); font-weight: 600; font-size: 44px; line-height: 1; color: var(--line); }
+.prog-c:hover { background: var(--bg-3); border-color: var(--muted); border-top-color: var(--fg); transform: translateY(-2px); }
+.prog-c h3 { margin: 0; padding-right: 64px; font-family: var(--display); font-weight: 600; font-size: 34px; line-height: 1.08; }
+.prog-f { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.prog-f b { display: block; font-family: var(--display); font-weight: 600; font-size: 26px; line-height: 1.05; }
+.prog-f span { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; }
 .prog-c p { margin: 0; color: #d3d7db; flex: 1; }
-.prog-c .btn { align-self: flex-start; }
-@media (max-width: 900px) { .prog { grid-template-columns: minmax(0, 1fr); } .prog-c { padding: 22px; } .prog-c h3 { font-size: 28px; } }
-@media (max-width: 420px) { .prog-f b { font-size: 20px; } }
+.prog-c .btn { align-self: flex-start; margin-top: 4px; }
+@media (max-width: 900px) { .prog { grid-template-columns: minmax(0, 1fr); gap: 16px; } .prog-c { padding: 26px 22px 24px; } .prog-c h3 { font-size: 28px; } .prog-c::before { font-size: 34px; right: 20px; top: 18px; } }
+@media (max-width: 420px) { .prog-f { gap: 10px; } .prog-f b { font-size: 21px; } }
