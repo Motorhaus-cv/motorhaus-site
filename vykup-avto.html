@@ -81,25 +81,42 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 .ti-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .ti-m{font-size:15px;min-height:1em}
 .ti-n{font-size:13px;color:var(--dim)}
+.ti-o{color:var(--dim)}
+.ti-ph{display:flex;align-items:stretch}
+.ti-ph>span{display:flex;align-items:center;padding:0 10px;border:1px solid var(--line);border-right:0;background:var(--bg);color:var(--fg);font-size:16px;border-radius:2px 0 0 2px}
+.ti-ph input{border-radius:0 2px 2px 0}
+.ti input.bad{border-color:#d9534f}
 @media(max-width:640px){.ti{padding:16px}.ti-g{grid-template-columns:1fr}}
 </style><div class="fin"><div class="prose"><h3 style="margin-top:0">Хочете швидше — зателефонуйте</h3><p><a href="tel:+380738437373">073 843-73-73</a>, <a href="tel:+380739437373">073 943-73-73</a></p><p>Приїжджайте з авто: с. Магала, вул. Чернівецька, 7Г — під Чернівцями. Оцінка триває до двох годин, гроші — того ж дня.</p></div><form class="ti" id="ti" novalidate>
   <div class="ti-g">
     <label class="wide">Ваше авто: марка і модель<input name="model" required autocomplete="off" placeholder="Напр., BMW X5"></label>
-    <label>Рік випуску<input name="year" inputmode="numeric" maxlength="4" placeholder="2020"></label>
-    <label>Пробіг, тис. км<input name="km" inputmode="numeric" maxlength="4" placeholder="85"></label>
-    <label>Імʼя<input name="name" autocomplete="name"></label>
-    <label>Телефон<input name="phone" type="tel" autocomplete="tel" required placeholder="0__ ___ __ __"></label>
+    <label>Рік випуску<input name="year" required inputmode="numeric" maxlength="4" placeholder="2020"></label>
+    <label>Пробіг, тис. км<input name="km" required inputmode="numeric" maxlength="4" placeholder="85"></label>
+    <label>Імʼя<input name="name" required autocomplete="given-name"></label>
+    <label>Телефон<span class="ti-ph"><span>+380</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="67 123 45 67" maxlength="16"></span></label>
+    <label class="wide"><span>Посилання на оголошення AUTO.RIA, OLX <span class="ti-o">— необовʼязково</span></span><input name="url" type="url" inputmode="url" autocomplete="url" placeholder="https://auto.ria.com/uk/auto_…"></label>
   </div>
   <input name="website" type="text" tabindex="-1" autocomplete="off" class="ti-hp" aria-hidden="true">
   <button class="btn solid" type="submit">Оцінити моє авто</button>
   <div class="ti-m" id="tim" role="status"></div>
   <div class="ti-n">Менеджер передзвонить, домовиться про час огляду і назве орієнтовну ціну. Остаточну ціну фіксуємо після оцінки на сервісі.</div>
 </form></div>
-    <script>(function(){var f=document.getElementById('ti');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('tim'),ph=f.phone.value.replace(/[^\d+]/g,'');
-if(!f.model.value.trim()){m.textContent='Вкажіть марку і модель авто';f.model.focus();return}
-if(ph.replace(/\D/g,'').length<9){m.textContent='Вкажіть номер телефону';f.phone.focus();return}
-var b=f.querySelector('button');b.disabled=true;var car='Авто клієнта: '+f.model.value.trim()+(f.year.value?', '+f.year.value.trim()+' р.':'')+(f.km.value?', '+f.km.value.trim()+' тис. км':'');
-var q=new URLSearchParams({name:f.name.value,phone:ph,website:f.website.value,car:car,type:'Терміновий викуп',comment:'',page:location.href,src:(document.referrer||'')+(location.search||'')});
+    <script>(function(){var f=document.getElementById('ti');if(!f)return;var m=document.getElementById('tim'),OPS=['39','50','63','66','67','68','73','75','77','89','91','92','93','94','95','96','97','98','99'];
+function dig(v){var d=v.replace(/\D/g,'');if(d.indexOf('380')===0)d=d.slice(3);else if(d.indexOf('80')===0&&d.length===11)d=d.slice(2);if(d.charAt(0)==='0')d=d.slice(1);return d.slice(0,9)}
+function fmt(d){return [d.slice(0,2),d.slice(2,5),d.slice(5,7),d.slice(7,9)].filter(Boolean).join(' ')}
+f.phone.addEventListener('input',function(){var d=dig(this.value);this.value=fmt(d);this.classList.remove('bad')});
+['year','km'].forEach(function(n){f[n].addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,4);this.classList.remove('bad')})});
+['model','name','url'].forEach(function(n){f[n].addEventListener('input',function(){this.classList.remove('bad')})});
+f.addEventListener('input',function(){m.textContent=''});function bad(el,t){m.textContent=t;el.classList.add('bad');el.focus();return false}
+f.addEventListener('submit',function(e){e.preventDefault();var y=+f.year.value,cy=new Date().getFullYear(),ph=dig(f.phone.value),u=f.url.value.trim();
+if(!f.model.value.trim())return bad(f.model,'Вкажіть марку і модель авто');
+if(!(y>=1980&&y<=cy+1))return bad(f.year,'Вкажіть рік випуску — 4 цифри');
+if(!f.km.value)return bad(f.km,'Вкажіть пробіг у тисячах км');
+if(f.name.value.trim().length<2)return bad(f.name,'Вкажіть, як до вас звертатися');
+if(ph.length!==9||OPS.indexOf(ph.slice(0,2))<0)return bad(f.phone,'Перевірте номер: код оператора і 7 цифр, напр. 67 123 45 67');
+if(u){if(!/^https?:\/\//i.test(u))u='https://'+u;if(!/^https?:\/\/[^\s\/]+\.[^\s\/]+/i.test(u))return bad(f.url,'Перевірте посилання або залиште поле порожнім')}
+var b=f.querySelector('button');b.disabled=true;var car='Авто клієнта: '+f.model.value.trim()+', '+y+' р., '+f.km.value+' тис. км'+(u?' · Оголошення: '+u:'');
+var q=new URLSearchParams({name:f.name.value.trim(),phone:'+380'+ph,website:f.website.value,car:car,type:'Терміновий викуп',comment:'',page:location.href,src:(document.referrer||'')+(location.search||'')});
 fetch('https://script.google.com/macros/s/AKfycbzvntv1jpmOc2JUx1nmeQhOP80Yx4oGsMSAUFcmTXaCFe7UAdeVeGyeA7ubkUGufYr_/exec',{method:'POST',mode:'no-cors',body:q}).then(function(){m.textContent='Дякуємо! Менеджер зателефонує вам найближчим часом.';f.reset();b.disabled=false;try{gtag('event','conversion',{send_to:'AW-18555174291/pJ5ZCJzMxrIdEJP75Y9F'});gtag('event','generate_lead',{link_url:'vykup_form'})}catch(x){}}).catch(function(){m.textContent='Не вдалося надіслати. Зателефонуйте нам: 073 843-73-73';b.disabled=false})})})();</script>
   </div>
 </section>
