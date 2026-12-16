@@ -316,3 +316,18 @@ footer.band { padding-block: 48px 44px; background: #131517; }
 .carp-note { margin: 14px 0 0; color: var(--muted); line-height: 1.5; }
 .carp-note a, .stock-empty a { color: var(--fg); }
 .stock-empty { color: var(--muted); line-height: 1.6; max-width: 640px; }
+
+/* Програма «Авто без першого внеску» */
+.promo { border: 1px solid var(--line); background: var(--bg-2); padding: 32px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.promo h2, .promo h3 { margin: 6px 0 10px; font-family: var(--display); font-weight: 600; font-size: 40px; line-height: 1.05; }
+.promo p { margin: 0 0 18px; color: #d3d7db; max-width: 56ch; }
+.promo .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.promo-t { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.promo-t div { background: var(--bg); padding: 18px 18px 16px; }
+.promo-t b { display: block; font-family: var(--display); font-weight: 600; font-size: 30px; line-height: 1; }
+.promo-t span { display: block; margin-top: 6px; color: var(--muted); font-size: 14px; }
+.promo.slim { margin-top: 28px; padding: 22px 24px; grid-template-columns: minmax(0, 1fr) auto; }
+.promo.slim h3 { font-size: 28px; margin-top: 2px; }
+.promo.slim p { margin: 0; }
+@media (max-width: 520px) { .promo-t b { font-size: 24px; } }
+@media (max-width: 900px) { .promo, .promo.slim { grid-template-columns: minmax(0, 1fr); padding: 22px; } .promo h2 { font-size: 32px; } }
