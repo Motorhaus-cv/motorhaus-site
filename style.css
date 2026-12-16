@@ -45,7 +45,7 @@ header.band { position: sticky; top: 0; z-index: 19; background: rgba(23,25,28,.
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 12px; }
 .logo { line-height: 0; flex: none; }
 .logo img { width: 128px; height: auto; display: block; }
-.nav { display: flex; gap: 20px; font-size: 14px; color: var(--muted); }
+.nav { display: flex; gap: 16px; font-size: 14px; color: var(--muted); }
 .nav a { text-decoration: none; white-space: nowrap; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--fg); }
 .tel { font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; letter-spacing: .02em; }
@@ -55,7 +55,7 @@ header.band { position: sticky; top: 0; z-index: 19; background: rgba(23,25,28,.
 .menu nav { position: absolute; right: 0; top: calc(100% + 8px); background: var(--bg-2); border: 1px solid var(--line); display: grid; min-width: 240px; padding: 8px 0; }
 .menu nav a { padding: 10px 18px; text-decoration: none; }
 .menu nav a:hover { background: var(--bg-3); }
-@media (max-width: 1240px) { .nav { display: none; } .menu { display: block; } }
+@media (max-width: 1320px) { .nav { display: none; } .menu { display: block; } }
 @media (max-width: 420px) { .tel { font-size: 14px; } .logo img { width: 108px; } }
 
 /* hero */
